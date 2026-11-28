@@ -1,4 +1,4 @@
-# quantdash: stock returns, volatility and drawdown dashboard
+# Quantdash: stock returns, volatility and drawdown dashboard
 
 Loads adjusted close prices, computes the standard risk/return statistics, prints
 a summary table, and OPENS a live three-panel chart window per ticker (nothing is
