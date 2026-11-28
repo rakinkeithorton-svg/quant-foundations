@@ -29,7 +29,6 @@ implementation).
 quant-foundations/
 ├── README.md                  <- this file
 ├── LICENSE
-├── .gitignore
 │
 ├── 01_dice_game/
 │   ├── dice_game.py           simulator, checkpoints, theoretical EV
@@ -154,14 +153,40 @@ Only the `.venv` folder is left out of the repo; recreate it from `requirements.
 
 ## What I learned
 
-*(Write 2 to 3 sentences per project in your own words before publishing.)*
+1. **Dice game:** I learned that a simulation is only trustworthy if I can
+   check it against something I worked out by hand, so I computed the expected
+   value first and then simulated 100,000 rounds to see if they matched. I saw
+   the average settle toward the expected value as the number of rounds grew,
+   which taught me the law of large numbers and why a fixed random seed makes a
+   result reproducible.
 
-1. **Dice game:** ...
-2. **Kelly:** ...
-3. **Dashboard:** ...
-4. **Backtest:** ...
-5. **Options pricer:** ...
+2. **Kelly:** I learned that a game with a positive edge can still ruin you if
+   you bet too much of your bankroll. Simulating thousands of paths at 5%, 20%
+   and 60% bets showed that the typical (median) outcome matters more than the
+   average, and that volatility drags growth down. This is why the Kelly
+   fraction is a maximum, not a target.
 
+3. **Dashboard:** I learned how everyday quant data work is structured: load
+   data, validate it, compute returns, annualised rolling volatility and
+   drawdown, then chart them. I also learned to keep calculations as small
+   functions that I can test on their own, and to check data for gaps and bad
+   values before trusting any number.
+
+4. **Backtest:** I learned that a strategy has to use only information that was
+   available at the time, because testing on the same day's price creates
+   lookahead bias and inflates the Sharpe ratio. I also learned to include
+   transaction costs, to report uncertainty around the Sharpe ratio, and to
+   keep out-of-sample data separate so I do not just pick the parameters that
+   happened to fit the past.
+
+5. **Options pricer:** I learned that an option price is a discounted expected
+   payoff, so I could price the same option two ways, with the Black-Scholes
+   formula and with a million Monte Carlo paths, and check that they agree
+   within the simulation's error bar. I saw the error shrink like 1 over the
+   square root of the number of paths, and I learned why simulated pairs
+   (antithetic variates) must be treated as one sample when computing that
+   error. Delta hedging also showed me that hedge risk falls as you rebalance
+   more, while transaction costs push the average result down.
 ## Acknowledgements
 
 *(State clearly any tools or help used, for example AI assistance for code review and
