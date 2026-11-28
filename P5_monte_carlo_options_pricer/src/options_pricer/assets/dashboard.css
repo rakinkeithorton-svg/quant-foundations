@@ -1,0 +1,55 @@
+/* Normalize numeric controls across Safari, Chrome and Firefox.
+   Native macOS number steppers can compress the editable text area and
+   vertically clip values at the default Dash input height. */
+input.model-number-input,
+.model-number-input {
+    display: block !important;
+    width: 100% !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    box-sizing: border-box !important;
+    padding: 8px 12px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 7px !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 24px !important;
+    vertical-align: middle !important;
+    overflow: visible !important;
+    -webkit-appearance: textfield !important;
+    appearance: textfield !important;
+}
+
+/* Remove Safari/Chromium number steppers: they were crowding the value
+   in the compact control and are not needed because values remain editable. */
+input.model-number-input::-webkit-inner-spin-button,
+input.model-number-input::-webkit-outer-spin-button {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    margin: 0 !important;
+    display: none !important;
+}
+
+input.model-number-input:focus {
+    outline: 2px solid rgba(37, 99, 235, 0.22) !important;
+    border-color: #2563eb !important;
+}
+
+/* Keep labels and controls on a consistent vertical rhythm. */
+.dash-dropdown {
+    min-height: 44px;
+}
+
+
+/* Plotly chart heading/legend separation and responsive graph cards. */
+.js-plotly-plot,
+.dash-graph {
+    min-width: 0 !important;
+    width: 100% !important;
+}
+.dash-graph .plot-container {
+    width: 100% !important;
+}

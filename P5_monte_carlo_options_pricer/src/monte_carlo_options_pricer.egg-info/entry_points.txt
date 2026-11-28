@@ -1,0 +1,3 @@
+[console_scripts]
+options-dashboard = options_pricer.dashboard:main
+options-research = options_pricer.experiments:main

@@ -1,0 +1,6 @@
+#!/Users/rakinahmed/quant_project/P5_monte_carlo_options_pricer/.venv/bin/python
+import sys
+from options_pricer.dashboard import main
+if __name__ == '__main__':
+    sys.argv[0] = sys.argv[0].removesuffix('.exe')
+    sys.exit(main())
