@@ -36,9 +36,10 @@ quant-foundations/
 │
 ├── 02_kelly_simulator/
 │   ├── kelly_simulator.py     Kelly fraction, growth rate, path simulation
-│   ├── images/
 │   │   └── kelly_paths.png    bankroll paths chart
 │   └── README.md
+|   |  
+|   └── kelly_paths.png    bankroll paths chart
 │
 ├── 03_returns_dashboard/
 │   ├── quantdash/             the package
