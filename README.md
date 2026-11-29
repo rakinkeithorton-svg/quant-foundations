@@ -165,21 +165,22 @@ Only the `.venv` folder is left out of the repo; recreate it from `requirements.
    and 60% bets showed that the typical (median) outcome matters more than the
    average, and that volatility drags growth down. This is why the Kelly
    fraction is a maximum, not a target.
+   ![Project Screenshot](kelly_paths.png)
 
-3. **Dashboard:** I learned how everyday quant data work is structured: load
+4. **Dashboard:** I learned how everyday quant data work is structured: load
    data, validate it, compute returns, annualised rolling volatility and
    drawdown, then chart them. I also learned to keep calculations as small
    functions that I can test on their own, and to check data for gaps and bad
    values before trusting any number.
 
-4. **Backtest:** I learned that a strategy has to use only information that was
+5. **Backtest:** I learned that a strategy has to use only information that was
    available at the time, because testing on the same day's price creates
    lookahead bias and inflates the Sharpe ratio. I also learned to include
    transaction costs, to report uncertainty around the Sharpe ratio, and to
    keep out-of-sample data separate so I do not just pick the parameters that
    happened to fit the past.
 
-5. **Options pricer:** I learned that an option price is a discounted expected
+6. **Options pricer:** I learned that an option price is a discounted expected
    payoff, so I could price the same option two ways, with the Black-Scholes
    formula and with a million Monte Carlo paths, and check that they agree
    within the simulation's error bar. I saw the error shrink like 1 over the
