@@ -189,10 +189,6 @@ Only the `.venv` folder is left out of the repo; recreate it from `requirements.
    (antithetic variates) must be treated as one sample when computing that
    error. Delta hedging also showed me that hedge risk falls as you rebalance
    more, while transaction costs push the average result down.
-## Acknowledgements
-
-*(State clearly any tools or help used, for example AI assistance for code review and
-explanations, and what you wrote and understood yourself.)*
 
 ## License
 
